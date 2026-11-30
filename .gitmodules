@@ -1,0 +1,3 @@
+[submodule "nova-design"]
+	path = nova-design
+	url = git@github.com:NovaH00/nova-design.git
