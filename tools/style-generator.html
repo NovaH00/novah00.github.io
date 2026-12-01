@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Style generator — Nova Tools</title>
+  <link rel="stylesheet" href="../nova-design/styles/index.css">
+  <link rel="stylesheet" href="../static/style-generator.css">
+</head>
+
+<body class="tool-app">
+
+  <header class="tool-topbar">
+    <div class="tool-topbar-start">
+      <a href="../index.html#tools" class="tool-brand">Nova Tools</a>
+      <span class="tool-topbar-sep" aria-hidden="true">/</span>
+      <h1 class="tool-topbar-current">Style generator</h1>
+    </div>
+    <nav class="tool-topnav" aria-label="Tool navigation">
+      <a href="../index.html#tools">All tools</a>
+      <a href="../index.html">Portfolio</a>
+    </nav>
+  </header>
+
+  <main class="tool-main">
+    <!-- style-generator.js mounts the wizard here -->
+    <div data-style-generator></div>
+  </main>
+
+  <footer class="tool-footer">
+    <span>© 2024 Trần Tây</span>
+    <a href="https://github.com/novah00" target="_blank" rel="noopener">novah00</a>
+  </footer>
+
+  <script src="../static/style-generator.js" data-source-root="../nova-design/"></script>
+</body>
+</html>

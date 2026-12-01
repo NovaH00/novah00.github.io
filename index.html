@@ -183,36 +183,36 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════
-         TOOLS — plugin zone for future interactive tools
-         Each tool registers itself via window.NovaTools.register()
-         See static/scripts.js for the plugin API.
+         TOOLS — catalog cards; each opens a dedicated page
     ════════════════════════════════════════════════ -->
     <section id="tools" class="page-section" aria-labelledby="tools-heading">
       <div class="section-inner">
         <h2 id="tools-heading">Tools</h2>
         <p class="tools-intro">
-          Interactive demos — color selectors, theme generators, and more.
-          Each tool is a self-contained module.
+          Interactive utilities for working with the nova-design system.
+          Each tool lives on its own page.
         </p>
 
-        <!-- Tool cards mount here by default; JS appends cards for each registered tool -->
-        <div class="tools-grid" id="toolsGrid" aria-live="polite">
+        <div class="tools-grid">
 
-          <!-- PLACEHOLDER — remove when real tools are added -->
-          <article class="card tool-card tool-card--placeholder" aria-label="Placeholder tool slot">
+          <article class="card tool-card" aria-label="Style generator">
             <div class="tool-card-header">
-              <span class="badge">Coming soon</span>
+              <span class="badge badge-accent">Live</span>
             </div>
-            <h3 class="tool-card-title">Color palette generator</h3>
-            <p class="tool-card-desc">Pick a base color. The tool generates a full palette following the nova-design 60/30/10 rule.</p>
+            <h3 class="tool-card-title">Style generator</h3>
+            <p class="tool-card-desc">
+              Customize nova-design colors and typography, preview the changes live,
+              then download your own copy as a ZIP.
+            </p>
+            <a href="tools/style-generator.html" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Open tool</a>
           </article>
 
           <article class="card tool-card tool-card--placeholder" aria-label="Placeholder tool slot">
             <div class="tool-card-header">
               <span class="badge">Coming soon</span>
             </div>
-            <h3 class="tool-card-title">Theme token exporter</h3>
-            <p class="tool-card-desc">Configure surface, accent, and text tokens. Export as a ready-to-paste CSS file.</p>
+            <h3 class="tool-card-title">More tools</h3>
+            <p class="tool-card-desc">New utilities will appear here as they are built.</p>
           </article>
 
         </div>

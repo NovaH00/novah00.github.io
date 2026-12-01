@@ -149,6 +149,7 @@ if (heroRoleEl) {
        title:       'Color palette generator',
        description: 'Pick a base color ...',
        badge:       'Live',                  // optional badge text
+       bare:        false,                   // true = no card header/title/description
        mount(container) {
          // Build and append your tool's DOM into `container`.
          // `container` is a <div class="tool-card-body"> inside a card.
@@ -167,7 +168,7 @@ if (heroRoleEl) {
     if (!grid) return;
 
     const article = document.createElement('article');
-    article.className = 'card tool-card';
+    article.className = 'card tool-card' + (tool.bare ? ' tool-card--bare' : '');
     article.setAttribute('aria-label', tool.title);
 
     const header = document.createElement('div');
@@ -190,9 +191,11 @@ if (heroRoleEl) {
     const body = document.createElement('div');
     body.className = 'tool-card-body';
 
-    article.appendChild(header);
-    article.appendChild(title);
-    if (tool.description) article.appendChild(desc);
+    if (!tool.bare) {
+      article.appendChild(header);
+      article.appendChild(title);
+      if (tool.description) article.appendChild(desc);
+    }
     article.appendChild(body);
 
     grid.appendChild(article);
@@ -212,7 +215,7 @@ if (heroRoleEl) {
   document.addEventListener('DOMContentLoaded', () => {
     domReady = true;
     // Remove placeholder cards once real tools register
-    if (registry.length > 0) {
+    if (grid && registry.length > 0) {
       grid.querySelectorAll('.tool-card--placeholder').forEach(el => el.remove());
     }
     registry.forEach(renderTool);
@@ -226,6 +229,7 @@ if (heroRoleEl) {
      * @param {string}   opts.title       - Display name
      * @param {string}  [opts.description]- Short description
      * @param {string}  [opts.badge]      - Badge label (e.g. 'Live', 'Beta')
+     * @param {boolean} [opts.bare]       - Skip the card header/title/description
      * @param {function} opts.mount       - Called with a container element; build DOM inside it
      */
     register(opts) {
@@ -236,7 +240,9 @@ if (heroRoleEl) {
       registry.push(opts);
       if (domReady) {
         // Late registration (e.g. a dynamically loaded script)
-        grid.querySelectorAll('.tool-card--placeholder').forEach(el => el.remove());
+        if (grid) {
+          grid.querySelectorAll('.tool-card--placeholder').forEach(el => el.remove());
+        }
         renderTool(opts);
       }
     },
