@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="data:,">
-  <title>Neural playground — Nova Tools</title>
+  <title data-i18n="pageTitle">Neural playground — Nova Tools</title>
   <link rel="stylesheet" href="../nova-design/styles/index.css">
   <link rel="stylesheet" href="../static/tool-shell.css">
-  <link rel="stylesheet" href="../static/neural-playground.css">
+  <link rel="stylesheet" href="../static/neural_playground/neural-playground.css">
 </head>
 
 <body class="tool-app">
@@ -16,11 +16,12 @@
     <div class="tool-topbar-start">
       <a href="../index.html#tools" class="tool-brand">Nova Tools</a>
       <span class="tool-topbar-sep" aria-hidden="true">/</span>
-      <h1 class="tool-topbar-current">Neural playground</h1>
+      <h1 class="tool-topbar-current" data-i18n="toolTitle">Neural playground</h1>
     </div>
-    <nav class="tool-topnav" aria-label="Tool navigation">
-      <a href="../index.html#tools">All tools</a>
-      <a href="../index.html">Portfolio</a>
+    <nav class="tool-topnav" aria-label="Tool navigation" data-i18n-aria="toolNavigation">
+      <a href="../index.html#tools" data-i18n="allTools">All tools</a>
+      <a href="../index.html" data-i18n="portfolio">Portfolio</a>
+      <button class="tool-lang" type="button" data-lang-toggle aria-label="Switch to Vietnamese">VI</button>
     </nav>
   </header>
 
@@ -28,11 +29,11 @@
     <div data-neural-playground>
       <div class="np">
 
-        <aside class="np-rail" aria-label="Playground controls">
+        <aside class="np-rail" aria-label="Playground controls" data-i18n-aria="railAria">
           <div class="np-rail-head">
             <div>
-              <p class="np-kicker">Configuration</p>
-              <p class="np-rail-title">Train a tiny network</p>
+              <p class="np-kicker" data-i18n="configuration">Configuration</p>
+              <p class="np-rail-title" data-i18n="railTitle">Train a tiny network</p>
             </div>
           </div>
 
@@ -40,49 +41,49 @@
 
             <section class="np-section" aria-labelledby="np-data-heading">
               <div class="np-section-head">
-                <h2 id="np-data-heading">Data</h2>
-                <button class="btn btn-ghost btn-sm" type="button" data-action="regenerate">New data</button>
+                <h2 id="np-data-heading" data-i18n="data">Data</h2>
+                <button class="btn btn-ghost btn-sm" type="button" data-action="regenerate" data-i18n="newData">New data</button>
               </div>
-              <div class="np-datasets" data-np-datasets role="group" aria-label="Dataset shape"></div>
+              <div class="np-datasets" data-np-datasets role="group" aria-label="Dataset shape" data-i18n-aria="datasetShape"></div>
               <div class="np-field">
                 <div class="np-label-row">
-                  <label for="np-noise">Noise</label>
+                  <label for="np-noise" data-i18n="noise">Noise</label>
                   <span class="np-value" data-np-noise-value>0%</span>
                 </div>
                 <input class="np-range" id="np-noise" type="range" min="0" max="50" step="5" value="0" data-np-noise>
               </div>
-              <p class="np-note" data-np-note hidden></p>
+              <p class="np-note" data-np-note role="status" aria-live="polite" aria-atomic="true" hidden></p>
             </section>
 
             <section class="np-section" aria-labelledby="np-features-heading">
               <div class="np-section-head">
-                <h2 id="np-features-heading">Features</h2>
+                <h2 id="np-features-heading" data-i18n="features">Features</h2>
                 <span class="np-count" data-np-feature-count>2 of 7</span>
               </div>
               <div class="np-features" data-np-features></div>
-              <p class="np-help">The network receives only the checked features.</p>
+              <p class="np-help" data-i18n="featuresHelp">The network receives only the checked features.</p>
             </section>
 
             <section class="np-section" aria-labelledby="np-network-heading">
               <div class="np-section-head">
-                <h2 id="np-network-heading">Network</h2>
+                <h2 id="np-network-heading" data-i18n="network">Network</h2>
                 <span class="np-count" data-np-arch-count>2 layers</span>
               </div>
 
               <div class="np-field">
                 <div class="np-label-row">
-                  <span>Hidden layers</span>
+                  <span data-i18n="hiddenLayers">Hidden layers</span>
                   <div class="np-stepper">
-                    <button class="np-step-btn" type="button" data-action="remove-layer" aria-label="Remove hidden layer">−</button>
+                    <button class="np-step-btn" type="button" data-action="remove-layer" aria-label="Remove hidden layer" data-i18n-aria="removeLayer">−</button>
                     <output class="np-step-value" data-np-layer-count>2</output>
-                    <button class="np-step-btn" type="button" data-action="add-layer" aria-label="Add hidden layer">+</button>
+                    <button class="np-step-btn" type="button" data-action="add-layer" aria-label="Add hidden layer" data-i18n-aria="addLayer">+</button>
                   </div>
                 </div>
                 <div class="np-layers" data-np-layers></div>
               </div>
 
               <div class="np-field">
-                <label for="np-activation">Activation</label>
+                <label for="np-activation" data-i18n="activation">Activation</label>
                 <select class="select" id="np-activation" data-np-activation>
                   <option value="tanh">Tanh</option>
                   <option value="relu">ReLU</option>
@@ -93,10 +94,10 @@
             </section>
 
             <section class="np-section" aria-labelledby="np-training-heading">
-              <h2 id="np-training-heading">Training</h2>
+              <h2 id="np-training-heading" data-i18n="training">Training</h2>
 
               <div class="np-field">
-                <label for="np-learning-rate">Learning rate</label>
+                <label for="np-learning-rate" data-i18n="learningRate">Learning rate</label>
                 <select class="select" id="np-learning-rate" data-np-learning-rate>
                   <option value="0.001">0.001</option>
                   <option value="0.003">0.003</option>
@@ -110,7 +111,7 @@
               </div>
 
               <div class="np-field">
-                <label for="np-batch">Batch size</label>
+                <label for="np-batch" data-i18n="batchSize">Batch size</label>
                 <select class="select" id="np-batch" data-np-batch>
                   <option value="1">1</option>
                   <option value="5">5</option>
@@ -122,16 +123,16 @@
 
               <div class="np-field">
                 <div class="np-label-row">
-                  <label for="np-reg-type">Regularization</label>
+                  <label for="np-reg-type" data-i18n="regularization">Regularization</label>
                   <span class="np-value" data-np-reg-value>Off</span>
                 </div>
                 <div class="np-pair">
-                  <select class="select" id="np-reg-type" data-np-reg-type aria-label="Regularization type">
-                    <option value="none">None</option>
+                  <select class="select" id="np-reg-type" data-np-reg-type aria-label="Regularization type" data-i18n-aria="regularizationType">
+                    <option value="none" data-i18n="regNone">None</option>
                     <option value="l1">L1</option>
                     <option value="l2">L2</option>
                   </select>
-                  <select class="select" data-np-reg-rate aria-label="Regularization rate">
+                  <select class="select" data-np-reg-rate aria-label="Regularization rate" data-i18n-aria="regularizationRate">
                     <option value="0" selected>0</option>
                     <option value="0.001">0.001</option>
                     <option value="0.003">0.003</option>
@@ -147,13 +148,13 @@
 
           <div class="np-transport">
             <div class="np-transport-controls">
-              <button class="np-icon-btn np-reset" type="button" data-action="reset" aria-label="Reset training" title="Reset training">
+              <button class="np-icon-btn np-reset" type="button" data-action="reset" aria-label="Reset training" title="Reset training" data-i18n-aria="resetTraining" data-i18n-title="resetTraining">
                 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/>
                   <path d="M3 3v5h5"/>
                 </svg>
               </button>
-              <button class="np-play" type="button" data-action="play" data-np-play aria-label="Pause training" title="Pause training">
+              <button class="np-play" type="button" data-action="play" data-np-play aria-label="Pause training" title="Pause training" data-i18n-aria="pauseTraining" data-i18n-title="pauseTraining">
                 <svg class="np-icon-pause" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
                   <rect x="6" y="5" width="4" height="14" rx="1"/>
                   <rect x="14" y="5" width="4" height="14" rx="1"/>
@@ -162,7 +163,7 @@
                   <path d="M8 5v14l11-7z"/>
                 </svg>
               </button>
-              <button class="np-icon-btn np-step" type="button" data-action="step" aria-label="Step one epoch" title="Step one epoch">
+              <button class="np-icon-btn np-step" type="button" data-action="step" aria-label="Step one epoch" title="Step one epoch" data-i18n-aria="stepOne" data-i18n-title="stepOne">
                 <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
                   <path d="M4 5v14l10-7z"/>
                   <rect x="17" y="5" width="2.5" height="14" rx="1"/>
@@ -171,8 +172,8 @@
             </div>
             <div class="np-transport-meta">
               <span class="np-status-dot" data-np-status-dot></span>
-              <span data-np-status-text>Training</span>
-              <span class="np-transport-epoch">epoch <strong data-np-epoch>0</strong></span>
+              <span data-np-status-text data-i18n="statusTraining">Training</span>
+              <span class="np-transport-epoch"><span data-i18n="epoch">epoch</span> <strong data-np-epoch>0</strong></span>
             </div>
           </div>
         </aside>
@@ -180,28 +181,28 @@
         <section class="np-stage" aria-labelledby="np-stage-heading">
           <header class="np-stage-head">
             <div class="np-stage-copy">
-              <p class="np-kicker">Live training</p>
-              <h2 id="np-stage-heading">Decision surface</h2>
-              <p class="np-lede">
+              <p class="np-kicker" data-i18n="liveTraining">Live training</p>
+              <h2 id="np-stage-heading" data-i18n="decisionSurface">Decision surface</h2>
+              <p class="np-lede" data-i18n="lede">
                 Change the data, features, or network shape.
               </p>
             </div>
 
             <dl class="np-metrics">
               <div class="np-metric">
-                <dt>Train loss</dt>
+                <dt data-i18n="trainLoss">Train loss</dt>
                 <dd data-np-train-loss>—</dd>
               </div>
               <div class="np-metric">
-                <dt>Test loss</dt>
+                <dt data-i18n="testLoss">Test loss</dt>
                 <dd data-np-test-loss>—</dd>
               </div>
               <div class="np-metric">
-                <dt>Train acc</dt>
+                <dt data-i18n="trainAcc">Train acc</dt>
                 <dd data-np-train-acc>—</dd>
               </div>
               <div class="np-metric">
-                <dt>Test acc</dt>
+                <dt data-i18n="testAcc">Test acc</dt>
                 <dd data-np-test-acc>—</dd>
               </div>
             </dl>
@@ -212,23 +213,23 @@
             <article class="np-panel np-panel--plot">
               <header class="np-panel-head">
                 <div>
-                  <h3>Decision boundary</h3>
-                  <p>Dots are labelled samples.</p>
+                  <h3 data-i18n="decisionBoundary">Decision boundary</h3>
+                  <p data-i18n="dots">Dots are labelled samples.</p>
                 </div>
                 <span class="badge badge-accent" data-np-state-badge>Training</span>
               </header>
 
               <div class="np-plot-wrap" data-np-plot>
-                <canvas class="np-canvas" width="600" height="600" data-np-boundary aria-label="Decision boundary plot"></canvas>
+                <canvas class="np-canvas" width="600" height="600" data-np-boundary aria-label="Decision boundary plot" data-i18n-aria="boundaryAria"></canvas>
                 <canvas class="np-canvas np-overlay" width="600" height="600" data-np-overlay aria-hidden="true"></canvas>
               </div>
 
               <div class="np-plot-foot">
-                <span class="np-legend-item"><i class="np-swatch np-swatch--0"></i>Class 0</span>
-                <span class="np-legend-item"><i class="np-swatch np-swatch--1"></i>Class 1</span>
-                <span class="np-legend-item"><i class="np-swatch np-swatch--train"></i>Train</span>
-                <span class="np-legend-item"><i class="np-swatch np-swatch--test"></i>Test</span>
-                <span class="np-probe">probe <strong data-np-probe>—</strong></span>
+                <span class="np-legend-item"><i class="np-swatch np-swatch--0"></i><span data-i18n="class0">Class 0</span></span>
+                <span class="np-legend-item"><i class="np-swatch np-swatch--1"></i><span data-i18n="class1">Class 1</span></span>
+                <span class="np-legend-item"><i class="np-swatch np-swatch--train"></i><span data-i18n="train">Train</span></span>
+                <span class="np-legend-item"><i class="np-swatch np-swatch--test"></i><span data-i18n="test">Test</span></span>
+                <span class="np-probe"><span data-i18n="probe">probe</span> <strong data-np-probe>—</strong></span>
               </div>
 
             </article>
@@ -238,28 +239,28 @@
               <article class="np-panel">
                 <header class="np-panel-head">
                   <div>
-                    <h3>Network</h3>
-                    <p>Hover a node to inspect it. Green positive, red negative.</p>
+                    <h3 data-i18n="network">Network</h3>
+                    <p data-i18n="hoverHelp">Hover a node to inspect it. Green positive, red negative.</p>
                   </div>
                   <span class="np-count" data-np-network-meta>7 → 4 → 2 → 1</span>
                 </header>
                 <div class="np-network-wrap">
-                  <svg class="np-network" viewBox="0 0 860 400" role="img" aria-label="Network architecture and activations" data-np-network></svg>
+                  <svg class="np-network" viewBox="0 0 860 400" role="img" aria-label="Network architecture and activations" data-i18n-aria="networkAria" data-np-network></svg>
                 </div>
               </article>
 
               <article class="np-panel">
                 <header class="np-panel-head">
                   <div>
-                    <h3>Loss</h3>
-                    <p>Train and test cross-entropy.</p>
+                    <h3 data-i18n="loss">Loss</h3>
+                    <p data-i18n="lossHelp">Train and test cross-entropy.</p>
                   </div>
                   <div class="np-legend">
-                    <span class="np-legend-item"><i class="np-line np-line--train"></i>Train</span>
-                    <span class="np-legend-item"><i class="np-line np-line--test"></i>Test</span>
+                    <span class="np-legend-item"><i class="np-line np-line--train"></i><span data-i18n="train">Train</span></span>
+                    <span class="np-legend-item"><i class="np-line np-line--test"></i><span data-i18n="test">Test</span></span>
                   </div>
                 </header>
-                <canvas class="np-loss" width="800" height="180" data-np-loss aria-label="Loss over epochs"></canvas>
+                <canvas class="np-loss" width="800" height="180" data-np-loss aria-label="Loss over epochs" data-i18n-aria="lossAria"></canvas>
               </article>
 
             </div>
@@ -275,6 +276,7 @@
     <a href="https://github.com/novah00" target="_blank" rel="noopener">novah00</a>
   </footer>
 
-  <script src="../static/neural-playground.js"></script>
+  <script src="../static/i18n.js"></script>
+  <script src="../static/neural_playground/neural-playground.js"></script>
 </body>
 </html>

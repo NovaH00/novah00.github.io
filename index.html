@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="data:,">
-  <title>Trần Tây — Portfolio</title>
+  <title data-i18n="pageTitle">Trần Tây — Portfolio</title>
   <link rel="stylesheet" href="nova-design/styles/index.css">
   <link rel="stylesheet" href="static/style.css">
 </head>
@@ -15,24 +15,26 @@
        TOP BAR — brand only, structural surface
   ════════════════════════════════════════════════ -->
   <header class="site-header" role="banner">
-    <a href="#" class="nav-brand" aria-label="Home">TT</a>
-    <button class="nav-menu-toggle btn btn-ghost btn-sm" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sideNav">
+    <a href="#" class="nav-brand" aria-label="Home" data-i18n-aria="navHome">TT</a>
+    <button class="nav-menu-toggle btn btn-ghost btn-sm" aria-label="Toggle navigation" data-i18n-aria="navToggle" aria-expanded="false" aria-controls="sideNav">
       <span class="menu-bar"></span>
       <span class="menu-bar"></span>
       <span class="menu-bar"></span>
     </button>
   </header>
 
+  <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch to Vietnamese">VI</button>
+
   <!-- ═══════════════════════════════════════════════
        LEFT SIDEBAR — section nav, structural surface
   ════════════════════════════════════════════════ -->
-  <nav class="side-nav" id="sideNav" aria-label="Section navigation">
+  <nav class="side-nav" id="sideNav" aria-label="Section navigation" data-i18n-aria="navSections">
     <ul class="side-nav-links" role="list">
-      <li><a href="#about"    class="side-nav-link" aria-current="false">About</a></li>
-      <li><a href="#skills"   class="side-nav-link" aria-current="false">Skills</a></li>
-      <li><a href="#tools"    class="side-nav-link" aria-current="false">Tools</a></li>
-      <li><a href="#projects" class="side-nav-link" aria-current="false">Projects</a></li>
-      <li><a href="#contact"  class="side-nav-link" aria-current="false">Contact</a></li>
+      <li><a href="#about"    class="side-nav-link" aria-current="false" data-i18n="navAbout">About</a></li>
+      <li><a href="#skills"   class="side-nav-link" aria-current="false" data-i18n="navSkills">Skills</a></li>
+      <li><a href="#tools"    class="side-nav-link" aria-current="false" data-i18n="navTools">Tools</a></li>
+      <li><a href="#projects" class="side-nav-link" aria-current="false" data-i18n="navProjects">Projects</a></li>
+      <li><a href="#contact"  class="side-nav-link" aria-current="false" data-i18n="navContact">Contact</a></li>
     </ul>
   </nav>
 
@@ -44,17 +46,17 @@
   ════════════════════════════════════════════════ -->
   <main id="main" class="site-main">
 
-    <section id="hero" class="hero" aria-label="Introduction">
+    <section id="hero" class="hero" aria-label="Introduction" data-i18n-aria="heroAria">
       <div class="hero-inner">
-        <p class="hero-line hero-label">AI student &amp; builder</p>
+        <p class="hero-line hero-label" data-i18n="heroLabel">AI student &amp; builder</p>
         <h1 class="hero-name">Trần Tây - Nova</h1>
         <p class="hero-role">
           <span id="heroRole" aria-live="polite" aria-atomic="true"></span>
           <span class="hero-cursor" aria-hidden="true">█</span>
         </p>
         <div class="hero-cta-row">
-          <a href="#projects" class="btn btn-primary btn-lg">View projects</a>
-          <a href="#contact" class="btn btn-secondary btn-lg">Get in touch</a>
+          <a href="#projects" class="btn btn-primary btn-lg" data-i18n="heroProjects">View projects</a>
+          <a href="#contact" class="btn btn-secondary btn-lg" data-i18n="heroContact">Get in touch</a>
         </div>
       </div>
     </section>
@@ -64,13 +66,13 @@
     ════════════════════════════════════════════════ -->
     <section id="about" class="page-section" aria-labelledby="about-heading">
       <div class="section-inner">
-        <h2 id="about-heading">About</h2>
-        <p>
+        <h2 id="about-heading" data-i18n="aboutHeading">About</h2>
+        <p data-i18n="aboutP1">
           I'm an AI student focused on computer vision and general machine learning.
           I build models, web applications, and tools — and I enjoy pushing what is possible
           with the technology available today.
         </p>
-        <p>
+        <p data-i18n-html="aboutP2Html">
           Currently studying at <a href="https://lhu.edu.vn/" target="_blank" rel="noopener">Lac Hong University</a>.
           Three years of self-taught Python and C++. Always learning.
         </p>
@@ -82,10 +84,10 @@
     ════════════════════════════════════════════════ -->
     <section id="skills" class="page-section" aria-labelledby="skills-heading">
       <div class="section-inner">
-        <h2 id="skills-heading">Skills</h2>
+        <h2 id="skills-heading" data-i18n="skillsHeading">Skills</h2>
 
         <div class="skills-group">
-          <h3 class="skills-group-label">Languages</h3>
+          <h3 class="skills-group-label" data-i18n="skillsLanguages">Languages</h3>
           <ul class="skill-list" role="list">
             <li class="skill-item">
               <a href="https://www.python.org/" target="_blank" rel="noopener" class="skill-link">
@@ -115,7 +117,7 @@
         </div>
 
         <div class="skills-group">
-          <h3 class="skills-group-label">Libraries</h3>
+          <h3 class="skills-group-label" data-i18n="skillsLibraries">Libraries</h3>
           <ul class="skill-list" role="list">
             <li class="skill-item">
               <a href="https://opencv.org/" target="_blank" rel="noopener" class="skill-link">
@@ -145,7 +147,7 @@
         </div>
 
         <div class="skills-group">
-          <h3 class="skills-group-label">Frameworks &amp; tools</h3>
+          <h3 class="skills-group-label" data-i18n="skillsFrameworks">Frameworks &amp; tools</h3>
           <ul class="skill-list" role="list">
             <li class="skill-item">
               <a href="https://pytorch.org/" target="_blank" rel="noopener" class="skill-link">
@@ -188,44 +190,67 @@
     ════════════════════════════════════════════════ -->
     <section id="tools" class="page-section" aria-labelledby="tools-heading">
       <div class="section-inner">
-        <h2 id="tools-heading">Tools</h2>
-        <p class="tools-intro">
-          Interactive utilities for working with the nova-design system.
+        <h2 id="tools-heading" data-i18n="toolsHeading">Tools</h2>
+        <p class="tools-intro" data-i18n="toolsIntro">
+          Interactive utilities built with the nova-design system.
           Each tool lives on its own page.
         </p>
 
         <div class="tools-grid">
 
-          <article class="card tool-card" aria-label="Style generator">
+          <article class="card tool-card" aria-label="Style generator" data-i18n-aria="styleTitle">
             <div class="tool-card-header">
-              <span class="badge badge-accent">Live</span>
+              <span class="badge badge-accent" data-i18n="live">Live</span>
             </div>
-            <h3 class="tool-card-title">Style generator</h3>
-            <p class="tool-card-desc">
+            <h3 class="tool-card-title" data-i18n="styleTitle">Style generator</h3>
+            <p class="tool-card-desc" data-i18n="styleDesc">
               Customize nova-design colors and typography, preview the changes live,
               then download your own copy as a ZIP.
             </p>
-            <a href="tools/style-generator.html" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Open tool</a>
+            <a href="tools/style-generator.html" class="btn btn-primary btn-sm" target="_blank" rel="noopener" data-i18n="openTool">Open tool</a>
           </article>
 
-          <article class="card tool-card" aria-label="Neural playground">
+          <article class="card tool-card" aria-label="Neural playground" data-i18n-aria="neuralTitle">
             <div class="tool-card-header">
-              <span class="badge badge-accent">Live</span>
+              <span class="badge badge-accent" data-i18n="live">Live</span>
             </div>
-            <h3 class="tool-card-title">Neural playground</h3>
-            <p class="tool-card-desc">
+            <h3 class="tool-card-title" data-i18n="neuralTitle">Neural playground</h3>
+            <p class="tool-card-desc" data-i18n="neuralDesc">
               Build a tiny neural network, choose its features and shape,
               and watch the decision boundary learn in real time.
             </p>
-            <a href="tools/neural-playground.html" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Open tool</a>
+            <a href="tools/neural-playground.html" class="btn btn-primary btn-sm" target="_blank" rel="noopener" data-i18n="openTool">Open tool</a>
           </article>
 
-          <article class="card tool-card tool-card--placeholder" aria-label="Placeholder tool slot">
+          <article class="card tool-card" aria-label="QR tool" data-i18n-aria="qrTitle">
             <div class="tool-card-header">
-              <span class="badge">Coming soon</span>
+              <span class="badge badge-accent" data-i18n="live">Live</span>
             </div>
-            <h3 class="tool-card-title">More tools</h3>
-            <p class="tool-card-desc">New utilities will appear here as they are built.</p>
+            <h3 class="tool-card-title" data-i18n="qrTitle">QR tool</h3>
+            <p class="tool-card-desc" data-i18n="qrDesc">
+              Generate styled QR codes or read one from an uploaded, dropped,
+              or pasted image. Everything runs in your browser.
+            </p>
+            <a href="tools/qr.html" class="btn btn-primary btn-sm" target="_blank" rel="noopener" data-i18n="openTool">Open tool</a>
+          </article>
+
+          <article class="card tool-card" aria-label="Image editor" data-i18n-aria="imageTitle">
+            <div class="tool-card-header">
+              <span class="badge badge-accent" data-i18n="live">Live</span>
+            </div>
+            <h3 class="tool-card-title" data-i18n="imageTitle">Image editor</h3>
+            <p class="tool-card-desc" data-i18n="imageDesc">
+              Crop, draw, rotate, and export an image without uploading it.
+            </p>
+            <a href="tools/image-editor.html" class="btn btn-primary btn-sm" target="_blank" rel="noopener" data-i18n="openTool">Open tool</a>
+          </article>
+
+          <article class="card tool-card tool-card--placeholder" aria-label="Placeholder tool slot" data-i18n-aria="moreTitle">
+            <div class="tool-card-header">
+              <span class="badge" data-i18n="comingSoon">Coming soon</span>
+            </div>
+            <h3 class="tool-card-title" data-i18n="moreTitle">More tools</h3>
+            <p class="tool-card-desc" data-i18n="moreDesc">New utilities will appear here as they are built.</p>
           </article>
 
         </div>
@@ -237,54 +262,54 @@
     ════════════════════════════════════════════════ -->
     <section id="projects" class="page-section" aria-labelledby="projects-heading">
       <div class="section-inner">
-        <h2 id="projects-heading">Projects</h2>
+        <h2 id="projects-heading" data-i18n="projectsHeading">Projects</h2>
 
         <div class="projects-grid">
 
           <!-- Project card template — duplicate and fill in for each real project -->
           <article class="card card-interactive project-card">
             <div class="project-card-meta">
-              <span class="badge">Computer vision</span>
+              <span class="badge" data-i18n="badgeCV">Computer vision</span>
             </div>
-            <h3 class="project-card-title">Project 1</h3>
-            <p class="project-card-desc">Short description of project 1 — what it does and why it matters.</p>
-            <a href="#" class="btn btn-secondary btn-sm">View project</a>
+            <h3 class="project-card-title" data-i18n="project1Title">Project 1</h3>
+            <p class="project-card-desc" data-i18n="project1Desc">Short description of project 1 — what it does and why it matters.</p>
+            <a href="#" class="btn btn-secondary btn-sm" data-i18n="viewProject">View project</a>
           </article>
 
           <article class="card card-interactive project-card">
             <div class="project-card-meta">
-              <span class="badge">Machine learning</span>
+              <span class="badge" data-i18n="badgeML">Machine learning</span>
             </div>
-            <h3 class="project-card-title">Project 2</h3>
-            <p class="project-card-desc">Short description of project 2 — what it does and why it matters.</p>
-            <a href="#" class="btn btn-secondary btn-sm">View project</a>
+            <h3 class="project-card-title" data-i18n="project2Title">Project 2</h3>
+            <p class="project-card-desc" data-i18n="project2Desc">Short description of project 2 — what it does and why it matters.</p>
+            <a href="#" class="btn btn-secondary btn-sm" data-i18n="viewProject">View project</a>
           </article>
 
           <article class="card card-interactive project-card">
             <div class="project-card-meta">
-              <span class="badge">Web</span>
+              <span class="badge" data-i18n="badgeWeb">Web</span>
             </div>
-            <h3 class="project-card-title">Project 3</h3>
-            <p class="project-card-desc">Short description of project 3 — what it does and why it matters.</p>
-            <a href="#" class="btn btn-secondary btn-sm">View project</a>
+            <h3 class="project-card-title" data-i18n="project3Title">Project 3</h3>
+            <p class="project-card-desc" data-i18n="project3Desc">Short description of project 3 — what it does and why it matters.</p>
+            <a href="#" class="btn btn-secondary btn-sm" data-i18n="viewProject">View project</a>
           </article>
 
           <article class="card card-interactive project-card">
             <div class="project-card-meta">
-              <span class="badge">Research</span>
+              <span class="badge" data-i18n="badgeResearch">Research</span>
             </div>
-            <h3 class="project-card-title">Project 4</h3>
-            <p class="project-card-desc">Short description of project 4 — what it does and why it matters.</p>
-            <a href="#" class="btn btn-secondary btn-sm">View project</a>
+            <h3 class="project-card-title" data-i18n="project4Title">Project 4</h3>
+            <p class="project-card-desc" data-i18n="project4Desc">Short description of project 4 — what it does and why it matters.</p>
+            <a href="#" class="btn btn-secondary btn-sm" data-i18n="viewProject">View project</a>
           </article>
 
           <article class="card card-interactive project-card">
             <div class="project-card-meta">
-              <span class="badge">Tool</span>
+              <span class="badge" data-i18n="badgeTool">Tool</span>
             </div>
-            <h3 class="project-card-title">Project 5</h3>
-            <p class="project-card-desc">Short description of project 5 — what it does and why it matters.</p>
-            <a href="#" class="btn btn-secondary btn-sm">View project</a>
+            <h3 class="project-card-title" data-i18n="project5Title">Project 5</h3>
+            <p class="project-card-desc" data-i18n="project5Desc">Short description of project 5 — what it does and why it matters.</p>
+            <a href="#" class="btn btn-secondary btn-sm" data-i18n="viewProject">View project</a>
           </article>
 
         </div>
@@ -296,8 +321,8 @@
     ════════════════════════════════════════════════ -->
     <section id="contact" class="page-section" aria-labelledby="contact-heading">
       <div class="section-inner">
-        <h2 id="contact-heading">Contact</h2>
-        <p>Reach me through any of the channels below.</p>
+        <h2 id="contact-heading" data-i18n="contactHeading">Contact</h2>
+        <p data-i18n="contactIntro">Reach me through any of the channels below.</p>
 
         <ul class="contact-list" role="list">
           <li>
@@ -339,6 +364,7 @@
     <a href="https://github.com/novah00" target="_blank" rel="noopener">novah00</a>
   </footer>
 
+  <script src="static/i18n.js"></script>
   <script src="static/scripts.js"></script>
 </body>
 </html>

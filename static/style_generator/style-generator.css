@@ -210,6 +210,7 @@
 }
 
 .sg-warning {
+  min-height: 6rem;
   margin: 0;
   padding: var(--space-3);
   border-left: 2px solid var(--warning-fg);
@@ -217,6 +218,12 @@
   background-color: var(--warning-bg);
   color: var(--warning-fg);
   font-size: var(--text-sm);
+}
+
+/* Keep the canvas panel height stable when the warning appears. */
+.sg-warning[hidden] {
+  display: block;
+  visibility: hidden;
 }
 
 .sg-range {

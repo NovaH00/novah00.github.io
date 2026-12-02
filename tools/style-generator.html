@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="data:,">
-  <title>Style generator — Nova Tools</title>
+  <title data-i18n="pageTitle">Style generator — Nova Tools</title>
   <link rel="stylesheet" href="../nova-design/styles/index.css">
   <link rel="stylesheet" href="../static/tool-shell.css">
-  <link rel="stylesheet" href="../static/style-generator.css">
+  <link rel="stylesheet" href="../static/style_generator/style-generator.css">
 </head>
 
 <body class="tool-app">
@@ -16,11 +16,12 @@
     <div class="tool-topbar-start">
       <a href="../index.html#tools" class="tool-brand">Nova Tools</a>
       <span class="tool-topbar-sep" aria-hidden="true">/</span>
-      <h1 class="tool-topbar-current">Style generator</h1>
+      <h1 class="tool-topbar-current" data-i18n="toolTitle">Style generator</h1>
     </div>
-    <nav class="tool-topnav" aria-label="Tool navigation">
-      <a href="../index.html#tools">All tools</a>
-      <a href="../index.html">Portfolio</a>
+    <nav class="tool-topnav" aria-label="Tool navigation" data-i18n-aria="toolNavigation">
+      <a href="../index.html#tools" data-i18n="allTools">All tools</a>
+      <a href="../index.html" data-i18n="portfolio">Portfolio</a>
+      <button class="tool-lang" type="button" data-lang-toggle aria-label="Switch to Vietnamese">VI</button>
     </nav>
   </header>
 
@@ -34,6 +35,7 @@
     <a href="https://github.com/novah00" target="_blank" rel="noopener">novah00</a>
   </footer>
 
-  <script src="../static/style-generator.js" data-source-root="../nova-design/"></script>
+  <script src="../static/i18n.js"></script>
+  <script src="../static/style_generator/style-generator.js" data-source-root="../nova-design/"></script>
 </body>
 </html>

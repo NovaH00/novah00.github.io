@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title data-i18n="pageTitle">Image editor — Nova Tools</title>
+  <link rel="stylesheet" href="../nova-design/styles/index.css">
+  <link rel="stylesheet" href="../static/tool-shell.css">
+  <link rel="stylesheet" href="../static/image_editor/image-editor.css">
+</head>
+
+<body class="tool-app">
+
+  <header class="tool-topbar">
+    <div class="tool-topbar-start">
+      <a href="../index.html#tools" class="tool-brand">Nova Tools</a>
+      <span class="tool-topbar-sep" aria-hidden="true">/</span>
+      <h1 class="tool-topbar-current" data-i18n="toolTitle">Image editor</h1>
+    </div>
+    <nav class="tool-topnav" aria-label="Tool navigation" data-i18n-aria="toolNavigation">
+      <a href="../index.html#tools" data-i18n="allTools">All tools</a>
+      <a href="../index.html" data-i18n="portfolio">Portfolio</a>
+      <button class="tool-lang" type="button" data-lang-toggle aria-label="Switch to Vietnamese">VI</button>
+    </nav>
+  </header>
+
+  <main class="tool-main">
+    <div data-image-editor>
+      <div class="ie">
+
+        <aside class="ie-rail" aria-label="Image editor controls" data-i18n-aria="controlsAria">
+          <div class="ie-rail-head">
+            <p class="ie-kicker" data-i18n="imageUtility">Image utility</p>
+            <p class="ie-rail-title" data-i18n="editImage">Edit an image</p>
+          </div>
+
+          <div class="ie-rail-scroll">
+
+            <section class="ie-section">
+              <h2 data-i18n="image">Image</h2>
+              <button class="btn btn-primary ie-wide" type="button" data-ie-choose data-i18n="chooseImage">Choose image</button>
+              <p class="ie-help" data-i18n="importHelp">Choose a file, drop one here, or paste with Ctrl+V / Cmd+V.</p>
+              <input type="file" accept="image/*" data-ie-file hidden>
+            </section>
+
+            <section class="ie-section">
+              <h2 data-i18n="tools">Tools</h2>
+              <div class="ie-tool-grid" role="group" aria-label="Editing tools" data-i18n-aria="toolsAria">
+                <button class="ie-tool" type="button" data-ie-tool="crop" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M6 3v13a2 2 0 0 0 2 2h13"/>
+                    <path d="M3 6h13a2 2 0 0 1 2 2v13"/>
+                  </svg>
+                  <span data-i18n="crop">Crop</span>
+                </button>
+                <button class="ie-tool is-active" type="button" data-ie-tool="brush" aria-pressed="true">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M14 4l6 6-8.5 8.5a3 3 0 0 1-1.4.8L5 21l1.7-5.1a3 3 0 0 1 .8-1.4z"/>
+                    <path d="m12 6 6 6"/>
+                  </svg>
+                  <span data-i18n="brush">Brush</span>
+                </button>
+                <button class="ie-tool" type="button" data-ie-tool="erase" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="m4 16 8-12 8 8-8 8H8z"/>
+                    <path d="M9 7h11"/>
+                  </svg>
+                  <span data-i18n="erase">Erase</span>
+                </button>
+                <button class="ie-tool" type="button" data-ie-tool="transform" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M4 9a8 8 0 0 1 13.6-3.6L20 8"/>
+                    <path d="M20 4v4h-4"/>
+                    <path d="M20 15a8 8 0 0 1-13.6 3.6L4 16"/>
+                    <path d="M4 20v-4h4"/>
+                  </svg>
+                  <span data-i18n="transform">Transform</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="ie-section">
+              <h2 data-i18n="toolOptions">Tool options</h2>
+
+              <div class="ie-options" data-ie-options="brush">
+                <div class="ie-field">
+                  <div class="ie-label-row">
+                    <label for="ie-brush-size" data-i18n="brushSize">Brush size</label>
+                    <span class="ie-value" data-ie-brush-size-value>18 px</span>
+                  </div>
+                  <input class="ie-range" id="ie-brush-size" type="range" min="2" max="64" step="1" value="18" data-ie-brush-size>
+                </div>
+                <div class="ie-color-field">
+                  <label for="ie-color" data-i18n="color">Color</label>
+                  <input id="ie-color" type="color" value="#ffcc00" data-ie-color>
+                  <output class="ie-hex" for="ie-color" data-ie-color-value>#ffcc00</output>
+                </div>
+                <div class="ie-swatches" data-ie-swatches role="group" aria-label="Color presets" data-i18n-aria="colorPresets"></div>
+              </div>
+
+              <div class="ie-options" data-ie-options="erase" hidden>
+                <div class="ie-field">
+                  <div class="ie-label-row">
+                    <label for="ie-erase-size" data-i18n="eraserSize">Eraser size</label>
+                    <span class="ie-value" data-ie-erase-size-value>32 px</span>
+                  </div>
+                  <input class="ie-range" id="ie-erase-size" type="range" min="4" max="96" step="1" value="32" data-ie-erase-size>
+                </div>
+              </div>
+
+              <div class="ie-options" data-ie-options="crop" hidden>
+                <p class="ie-help" data-i18n="cropHelp">Drag the box to choose an area, or drag a handle to resize it.</p>
+                <div class="ie-actions">
+                  <button class="btn btn-primary" type="button" data-ie-apply-crop data-i18n="applyCrop" disabled>Apply crop</button>
+                  <button class="btn btn-ghost" type="button" data-ie-reset-crop data-i18n="resetCrop" disabled>Reset crop</button>
+                </div>
+              </div>
+
+              <div class="ie-options" data-ie-options="transform" hidden>
+                <p class="ie-help" data-i18n="transformHelp">Rotate or flip the image. Drawings move with it.</p>
+                <div class="ie-transform-grid">
+                  <button class="btn btn-secondary btn-sm" type="button" data-ie-rotate="ccw">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path d="M4 7v5h5"/>
+                      <path d="M5.5 16a8 8 0 1 0 .7-8.7L4 12"/>
+                    </svg>
+                    <span data-i18n="rotateLeft">Rotate left</span>
+                  </button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-ie-rotate="cw">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path d="M20 7v5h-5"/>
+                      <path d="M18.5 16a8 8 0 1 1-.7-8.7L20 12"/>
+                    </svg>
+                    <span data-i18n="rotateRight">Rotate right</span>
+                  </button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-ie-flip="horizontal">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path d="M12 3v18"/>
+                      <path d="M8 7 3 12l5 5z"/>
+                      <path d="m16 7 5 5-5 5z"/>
+                    </svg>
+                    <span data-i18n="flipHorizontal">Flip horizontal</span>
+                  </button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-ie-flip="vertical">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path d="M3 12h18"/>
+                      <path d="M7 8 12 3l5 5z"/>
+                      <path d="m7 16 5 5 5-5z"/>
+                    </svg>
+                    <span data-i18n="flipVertical">Flip vertical</span>
+                  </button>
+                </div>
+              </div>
+
+              <p class="ie-hint ie-rail-hint" data-ie-hint data-i18n="hintEmpty">Choose an image to start editing.</p>
+            </section>
+
+          </div>
+
+          <div class="ie-rail-foot">
+            <span data-i18n="localOnly">Local only</span>
+            <span class="ie-file-name" data-ie-file-name data-i18n="noImage">No image</span>
+          </div>
+        </aside>
+
+        <section class="ie-stage" aria-labelledby="ie-stage-title">
+          <header class="ie-stage-head">
+            <div class="ie-stage-head-main">
+              <h2 class="ie-stage-title" id="ie-stage-title" data-ie-stage-title>No image</h2>
+              <span class="badge" data-ie-badge data-i18n="emptyBadge">Empty</span>
+            </div>
+            <div class="ie-history" role="group" aria-label="History" data-i18n-aria="history">
+              <button class="btn btn-secondary btn-sm" type="button" data-ie-undo data-i18n="undo" disabled>Undo</button>
+              <button class="btn btn-secondary btn-sm" type="button" data-ie-redo data-i18n="redo" disabled>Redo</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-ie-clear-drawings data-i18n="clearDrawings" disabled>Clear drawings</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-ie-reset data-i18n="resetAll" disabled>Reset all</button>
+            </div>
+          </header>
+
+          <div class="ie-stage-body">
+            <div class="ie-canvas-area" data-ie-drop>
+              <div class="ie-empty" data-ie-empty>
+                <svg class="ie-empty-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="5" width="18" height="14"/>
+                  <circle cx="8.5" cy="10" r="1.5"/>
+                  <path d="m21 15-5-5L5 19"/>
+                </svg>
+                <h3 data-i18n="emptyTitle">Drop an image here</h3>
+                <p data-i18n="emptyText">Choose a file, drop one here, or paste with Ctrl+V / Cmd+V.</p>
+                <button class="btn btn-primary" type="button" data-ie-choose data-i18n="chooseImage">Choose image</button>
+              </div>
+
+              <div class="ie-canvas-wrap" data-ie-canvas-wrap hidden>
+                <canvas class="ie-canvas ie-canvas-base" data-ie-base-view aria-label="Image canvas" data-i18n-aria="canvasAria"></canvas>
+                <canvas class="ie-canvas ie-canvas-draw" data-ie-draw-view aria-hidden="true"></canvas>
+                <div class="ie-crop" data-ie-crop role="group" aria-label="Crop selection" data-i18n-aria="cropSelection" hidden>
+                  <span class="ie-crop-handle" data-handle="nw" aria-hidden="true"></span>
+                  <span class="ie-crop-handle" data-handle="n" aria-hidden="true"></span>
+                  <span class="ie-crop-handle" data-handle="ne" aria-hidden="true"></span>
+                  <span class="ie-crop-handle" data-handle="e" aria-hidden="true"></span>
+                  <span class="ie-crop-handle" data-handle="se" aria-hidden="true"></span>
+                  <span class="ie-crop-handle" data-handle="s" aria-hidden="true"></span>
+                  <span class="ie-crop-handle" data-handle="sw" aria-hidden="true"></span>
+                  <span class="ie-crop-handle" data-handle="w" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ie-stage-footer">
+              <div class="ie-export" data-ie-export role="group" aria-label="Export image" data-i18n-aria="exportAria">
+                <button class="btn btn-primary btn-sm" type="button" data-ie-download data-i18n="downloadPng" disabled>Download PNG</button>
+                <button class="btn btn-secondary btn-sm" type="button" data-ie-copy data-i18n="copyImage" disabled>Copy image</button>
+              </div>
+              <div class="ie-footer-meta">
+                <span class="ie-meta" data-ie-dimensions>—</span>
+                <span class="ie-meta" data-ie-zoom data-i18n-aria="zoomLabel" aria-label="Zoom">—</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="tool-footer">
+    <span>© 2024 Trần Tây</span>
+    <a href="https://github.com/novah00" target="_blank" rel="noopener">novah00</a>
+  </footer>
+
+  <dialog class="ie-dialog" data-ie-confirm aria-labelledby="ie-confirm-title" aria-describedby="ie-confirm-text">
+    <div class="ie-dialog-panel">
+      <h2 id="ie-confirm-title" data-ie-confirm-title>Confirm action</h2>
+      <p id="ie-confirm-text" data-ie-confirm-text></p>
+      <div class="ie-dialog-actions">
+        <button class="btn btn-ghost" type="button" data-ie-confirm-cancel data-i18n="cancel">Cancel</button>
+        <button class="btn btn-primary" type="button" data-ie-confirm-ok>Confirm</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="ie-toast" data-ie-toast role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+  <script src="../static/i18n.js"></script>
+  <script src="../static/image_editor/image-editor.js"></script>
+</body>
+</html>

@@ -159,6 +159,44 @@
   color: var(--border-default);
 }
 
+/* ── Language toggle — fixed circular control ───────────────────────────── */
+.lang-toggle {
+  position: fixed;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  z-index: calc(var(--z-sticky) + 1);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background-color: var(--bg-elevated);
+  color: var(--fg-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-wide);
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.lang-toggle:hover {
+  border-color: var(--accent-default);
+  background-color: var(--accent-subtle);
+  color: var(--accent-fg);
+}
+
+.lang-toggle:focus-visible {
+  outline: 2px solid var(--accent-default);
+  outline-offset: 2px;
+}
+
 /* --------------------------------------------------------------------------
    HERO
    -------------------------------------------------------------------------- */
@@ -483,6 +521,11 @@
 
   .site-footer {
     padding: var(--space-6) var(--space-4);
+  }
+
+  .lang-toggle {
+    right: var(--space-4);
+    bottom: var(--space-4);
   }
 
   .hero-cta-row {

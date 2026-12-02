@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Nova neural playground — static/neural-playground.js
+   Nova neural playground — static/neural_playground/neural-playground.js
    A small, dependency-free classification playground.
    ========================================================================== */
 (function () {
@@ -10,6 +10,167 @@
 
   const $ = (selector, context = root) => context.querySelector(selector);
   const $$ = (selector, context = root) => Array.from(context.querySelectorAll(selector));
+
+  const I18N = {
+    en: {
+      pageTitle: 'Neural playground — Nova Tools',
+      toolTitle: 'Neural playground',
+      railAria: 'Playground controls',
+      configuration: 'Configuration',
+      railTitle: 'Train a tiny network',
+      data: 'Data',
+      newData: 'New data',
+      datasetShape: 'Dataset shape',
+      noise: 'Noise',
+      features: 'Features',
+      featuresHelp: 'The network receives only the checked features.',
+      network: 'Network',
+      hiddenLayers: 'Hidden layers',
+      removeLayer: 'Remove hidden layer',
+      addLayer: 'Add hidden layer',
+      activation: 'Activation',
+      training: 'Training',
+      learningRate: 'Learning rate',
+      batchSize: 'Batch size',
+      regularization: 'Regularization',
+      regularizationType: 'Regularization type',
+      regularizationRate: 'Regularization rate',
+      regNone: 'None',
+      regOff: 'Off',
+      resetTraining: 'Reset training',
+      playTraining: 'Play training',
+      pauseTraining: 'Pause training',
+      stepOne: 'Step one epoch',
+      statusTraining: 'Training',
+      statusPaused: 'Paused',
+      epoch: 'epoch',
+      liveTraining: 'Live training',
+      decisionSurface: 'Decision surface',
+      lede: 'Change the data, features, or network shape.',
+      trainLoss: 'Train loss',
+      testLoss: 'Test loss',
+      trainAcc: 'Train acc',
+      testAcc: 'Test acc',
+      decisionBoundary: 'Decision boundary',
+      dots: 'Dots are labelled samples.',
+      boundaryAria: 'Decision boundary plot',
+      class0: 'Class 0',
+      class1: 'Class 1',
+      train: 'Train',
+      test: 'Test',
+      probe: 'probe',
+      hoverHelp: 'Hover a node to inspect it. Green positive, red negative.',
+      networkAria: 'Network architecture and activations',
+      loss: 'Loss',
+      lossHelp: 'Train and test cross-entropy.',
+      lossAria: 'Loss over epochs',
+      lossEpochs: 'epochs',
+      featureCount: '{n} of {total}',
+      layerCountOne: '{n} layer',
+      layerCountMany: '{n} layers',
+      layerN: 'Layer {n}',
+      removeNeuron: 'Remove neuron from layer {n}',
+      addNeuron: 'Add neuron to layer {n}',
+      noHiddenLayers: 'No hidden layers. The output is a linear classifier.',
+      noteKeepFeature: 'Keep at least one input feature.',
+      datasetCircle: 'Circle',
+      datasetXor: 'XOR',
+      datasetGaussian: 'Gaussian',
+      datasetSpiral: 'Spiral',
+      networkInput: 'Input',
+      networkOutput: 'Output',
+      networkHidden: 'Hidden {n}',
+      previewHidden: 'Hidden {layer} · #{node}',
+      previewInput: 'Input',
+      previewOutput: 'Output',
+    },
+    vi: {
+      pageTitle: 'Sân chơi mạng nơ-ron — Nova Tools',
+      toolTitle: 'Sân chơi mạng nơ-ron',
+      railAria: 'Điều khiển sân chơi',
+      configuration: 'Cấu hình',
+      railTitle: 'Huấn luyện mạng nhỏ',
+      data: 'Dữ liệu',
+      newData: 'Dữ liệu mới',
+      datasetShape: 'Dạng dữ liệu',
+      noise: 'Nhiễu',
+      features: 'Đặc trưng',
+      featuresHelp: 'Mạng chỉ nhận các đặc trưng được chọn.',
+      network: 'Mạng',
+      hiddenLayers: 'Lớp ẩn',
+      removeLayer: 'Xóa lớp ẩn',
+      addLayer: 'Thêm lớp ẩn',
+      activation: 'Hàm kích hoạt',
+      training: 'Huấn luyện',
+      learningRate: 'Tốc độ học',
+      batchSize: 'Kích thước lô',
+      regularization: 'Điều chuẩn',
+      regularizationType: 'Loại điều chuẩn',
+      regularizationRate: 'Tỷ lệ điều chuẩn',
+      regNone: 'Không',
+      regOff: 'Tắt',
+      resetTraining: 'Đặt lại huấn luyện',
+      playTraining: 'Chạy huấn luyện',
+      pauseTraining: 'Tạm dừng huấn luyện',
+      stepOne: 'Chạy một vòng',
+      statusTraining: 'Đang huấn luyện',
+      statusPaused: 'Tạm dừng',
+      epoch: 'vòng',
+      liveTraining: 'Huấn luyện trực tiếp',
+      decisionSurface: 'Bề mặt quyết định',
+      lede: 'Thay đổi dữ liệu, đặc trưng hoặc cấu trúc mạng.',
+      trainLoss: 'Loss train',
+      testLoss: 'Loss test',
+      trainAcc: 'Acc train',
+      testAcc: 'Acc test',
+      decisionBoundary: 'Ranh giới quyết định',
+      dots: 'Các điểm được gán nhãn.',
+      boundaryAria: 'Đồ thị ranh giới quyết định',
+      class0: 'Lớp 0',
+      class1: 'Lớp 1',
+      train: 'Train',
+      test: 'Test',
+      probe: 'thử',
+      hoverHelp: 'Rê chuột lên nút để xem. Xanh lá dương, đỏ âm.',
+      networkAria: 'Cấu trúc mạng và kích hoạt',
+      loss: 'Loss',
+      lossHelp: 'Entropy chéo train và test.',
+      lossAria: 'Loss theo số vòng',
+      lossEpochs: 'vòng',
+      featureCount: '{n} / {total}',
+      layerCountOne: '{n} lớp',
+      layerCountMany: '{n} lớp',
+      layerN: 'Lớp {n}',
+      removeNeuron: 'Xóa nơ-ron khỏi lớp {n}',
+      addNeuron: 'Thêm nơ-ron vào lớp {n}',
+      noHiddenLayers: 'Không có lớp ẩn. Đầu ra là bộ phân loại tuyến tính.',
+      noteKeepFeature: 'Giữ lại ít nhất một đặc trưng đầu vào.',
+      datasetCircle: 'Vòng tròn',
+      datasetXor: 'XOR',
+      datasetGaussian: 'Gaussian',
+      datasetSpiral: 'Xoắn ốc',
+      networkInput: 'Đầu vào',
+      networkOutput: 'Đầu ra',
+      networkHidden: 'Ẩn {n}',
+      previewHidden: 'Ẩn {layer} · #{node}',
+      previewInput: 'Đầu vào',
+      previewOutput: 'Đầu ra',
+    },
+  };
+
+  const i18n = window.NovaI18n;
+  if (i18n) i18n.init({ dictionaries: I18N });
+
+  function t(key, variables) {
+    if (i18n) return i18n.t(key, variables);
+    let value = I18N.en[key] || key;
+    if (variables) {
+      Object.keys(variables).forEach((name) => {
+        value = value.replace(new RegExp('\\{' + name + '\\}', 'g'), () => String(variables[name]));
+      });
+    }
+    return value;
+  }
 
   const CANVAS_SIZE = 600;
   const PLOT_PAD = 20;
@@ -602,9 +763,9 @@
 
   function previewLabelFor(layer, node) {
     const last = state.net.sizes.length - 1;
-    if (layer === 0) return state.activeFeatures[node] ? state.activeFeatures[node].label : 'Input';
-    if (layer === last) return 'Output';
-    return `Hidden ${layer} · #${node + 1}`;
+    if (layer === 0) return state.activeFeatures[node] ? state.activeFeatures[node].label : t('previewInput');
+    if (layer === last) return t('previewOutput');
+    return t('previewHidden', { layer: layer, node: node + 1 });
   }
 
   function getNodeElement(layer, node) {
@@ -882,9 +1043,9 @@
 
     const labels = [];
     for (let layer = 0; layer <= last; layer += 1) {
-      let text = 'Input';
-      if (layer === last) text = 'Output';
-      else if (layer > 0) text = `Hidden ${layer}`;
+      let text = t('networkInput');
+      if (layer === last) text = t('networkOutput');
+      else if (layer > 0) text = t('networkHidden', { n: layer });
 
       labels.push(
         `<text class="np-net-layer-label" x="${positions[layer][0].x.toFixed(2)}" y="42" text-anchor="middle">${text}</text>`,
@@ -938,7 +1099,7 @@
 
     lossContext.textAlign = 'left';
     lossContext.textBaseline = 'alphabetic';
-    lossContext.fillText('epochs', right - 38, height - 7);
+    lossContext.fillText(t('lossEpochs'), right - 38, height - 7);
     lossContext.restore();
 
     if (history.length === 0) return;
@@ -988,10 +1149,10 @@
      ------------------------------------------------------------------------ */
 
   function renderDatasets() {
-    $('[data-np-datasets]').innerHTML = DATASETS.map(
-      (dataset) =>
-        `<button class="np-dataset" type="button" data-dataset="${dataset.key}" aria-pressed="${state.dataset === dataset.key}"><span class="np-dataset-dot" aria-hidden="true"></span>${dataset.label}</button>`,
-    ).join('');
+    $('[data-np-datasets]').innerHTML = DATASETS.map((dataset) => {
+      const name = t('dataset' + dataset.key.charAt(0).toUpperCase() + dataset.key.slice(1));
+      return `<button class="np-dataset" type="button" data-dataset="${dataset.key}" aria-pressed="${state.dataset === dataset.key}"><span class="np-dataset-dot" aria-hidden="true"></span>${name}</button>`;
+    }).join('');
   }
 
   function renderFeatures() {
@@ -1005,12 +1166,12 @@
     const container = $('[data-np-layers]');
 
     if (state.hidden.length === 0) {
-      container.innerHTML = '<p class="np-help">No hidden layers. The output is a linear classifier.</p>';
+      container.innerHTML = `<p class="np-help">${t('noHiddenLayers')}</p>`;
       return;
     }
 
     container.innerHTML = state.hidden.map((count, index) => {
-      return `<div class="np-layer"><span class="np-layer-label">Layer ${index + 1}</span><div class="np-stepper"><button class="np-step-btn" type="button" data-action="remove-neuron" data-layer="${index}" aria-label="Remove neuron from layer ${index + 1}"${count <= 1 ? ' disabled' : ''}>−</button><output class="np-step-value">${count}</output><button class="np-step-btn" type="button" data-action="add-neuron" data-layer="${index}" aria-label="Add neuron to layer ${index + 1}"${count >= 6 ? ' disabled' : ''}>+</button></div></div>`;
+      return `<div class="np-layer"><span class="np-layer-label">${t('layerN', { n: index + 1 })}</span><div class="np-stepper"><button class="np-step-btn" type="button" data-action="remove-neuron" data-layer="${index}" aria-label="${t('removeNeuron', { n: index + 1 })}"${count <= 1 ? ' disabled' : ''}>−</button><output class="np-step-value">${count}</output><button class="np-step-btn" type="button" data-action="add-neuron" data-layer="${index}" aria-label="${t('addNeuron', { n: index + 1 })}"${count >= 6 ? ' disabled' : ''}>+</button></div></div>`;
     }).join('');
   }
 
@@ -1027,11 +1188,16 @@
   function syncChrome() {
     const selected = state.activeFeatures.length ? state.activeFeatures : selectedFeatures();
 
-    $('[data-np-feature-count]').textContent = `${selected.length} of ${FEATURES.length}`;
-    $('[data-np-arch-count]').textContent = `${state.hidden.length} ${state.hidden.length === 1 ? 'layer' : 'layers'}`;
+    $('[data-np-feature-count]').textContent = t('featureCount', { n: selected.length, total: FEATURES.length });
+    $('[data-np-arch-count]').textContent = t(
+      state.hidden.length === 1 ? 'layerCountOne' : 'layerCountMany',
+      { n: state.hidden.length },
+    );
     $('[data-np-layer-count]').textContent = String(state.hidden.length);
     $('[data-np-network-meta]').textContent = [selected.length, ...state.hidden, 1].join(' → ');
-    $('[data-np-reg-value]').textContent = state.regType === 'none' || state.regRate === 0 ? 'Off' : `${state.regType.toUpperCase()} ${state.regRate}`;
+    $('[data-np-reg-value]').textContent = state.regType === 'none' || state.regRate === 0
+      ? t('regOff')
+      : `${state.regType.toUpperCase()} ${state.regRate}`;
 
     const addLayer = $('[data-action="add-layer"]');
     const removeLayer = $('[data-action="remove-layer"]');
@@ -1040,7 +1206,7 @@
 
     const playButton = $('[data-np-play]');
     if (playButton) {
-      const playLabel = state.playing ? 'Pause training' : 'Play training';
+      const playLabel = t(state.playing ? 'pauseTraining' : 'playTraining');
       playButton.classList.toggle('is-paused', !state.playing);
       playButton.setAttribute('aria-label', playLabel);
       playButton.setAttribute('title', playLabel);
@@ -1048,7 +1214,7 @@
 
     const badge = $('[data-np-state-badge]');
     if (badge) {
-      badge.textContent = state.playing ? 'Training' : 'Paused';
+      badge.textContent = t(state.playing ? 'statusTraining' : 'statusPaused');
       badge.className = state.playing ? 'badge badge-accent' : 'badge';
     }
 
@@ -1056,7 +1222,7 @@
     if (dot) dot.classList.toggle('is-paused', !state.playing);
 
     const status = $('[data-np-status-text]');
-    if (status) status.textContent = state.playing ? 'Training' : 'Paused';
+    if (status) status.textContent = t(state.playing ? 'statusTraining' : 'statusPaused');
   }
 
   function renderProbeLabel() {
@@ -1143,7 +1309,7 @@
       if (checkedCount <= 1) {
         const input = $(`[data-feature="${key}"]`);
         if (input) input.checked = true;
-        showNote('Keep at least one input feature.');
+        showNote(t('noteKeepFeature'));
         return;
       }
     }
@@ -1326,4 +1492,17 @@
   updateNoiseLabel();
   rebuildNetwork();
   setPlaying(true);
+
+  if (i18n) {
+    i18n.onChange(() => {
+      const note = $('[data-np-note]');
+      if (note) note.hidden = true;
+      renderDatasets();
+      renderLayers();
+      syncChrome();
+      renderNetwork();
+      renderLoss();
+      renderNodePreview();
+    });
+  }
 })();

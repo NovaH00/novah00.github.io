@@ -2,6 +2,134 @@
    Portfolio scripts — static/scripts.js
    ========================================================================== */
 
+const PORTFOLIO_I18N = {
+  en: {
+    pageTitle: 'Trần Tây — Portfolio',
+    navHome: 'Home',
+    navToggle: 'Toggle navigation',
+    navSections: 'Section navigation',
+    navAbout: 'About',
+    navSkills: 'Skills',
+    navTools: 'Tools',
+    navProjects: 'Projects',
+    navContact: 'Contact',
+    heroAria: 'Introduction',
+    heroLabel: 'AI student & builder',
+    heroRole1: 'Artificial intelligence',
+    heroRole2: 'Computer vision',
+    heroRole3: 'Software engineer',
+    heroRole4: 'System admin',
+    heroProjects: 'View projects',
+    heroContact: 'Get in touch',
+    aboutHeading: 'About',
+    aboutP1: "I'm an AI student focused on computer vision and general machine learning. I build models, web applications, and tools — and I enjoy pushing what is possible with the technology available today.",
+    aboutP2Html: 'Currently studying at <a href="https://lhu.edu.vn/" target="_blank" rel="noopener">Lac Hong University</a>. Three years of self-taught Python and C++. Always learning.',
+    skillsHeading: 'Skills',
+    skillsLanguages: 'Languages',
+    skillsLibraries: 'Libraries',
+    skillsFrameworks: 'Frameworks & tools',
+    toolsHeading: 'Tools',
+    toolsIntro: 'Interactive utilities built with the nova-design system. Each tool lives on its own page.',
+    live: 'Live',
+    styleTitle: 'Style generator',
+    styleDesc: 'Customize nova-design colors and typography, preview the changes live, then download your own copy as a ZIP.',
+    neuralTitle: 'Neural playground',
+    neuralDesc: 'Build a tiny neural network, choose its features and shape, and watch the decision boundary learn in real time.',
+    qrTitle: 'QR tool',
+    qrDesc: 'Generate styled QR codes or read one from an uploaded, dropped, or pasted image. Everything runs in your browser.',
+    imageTitle: 'Image editor',
+    imageDesc: 'Crop, draw, rotate, and export an image without uploading it.',
+    moreTitle: 'More tools',
+    moreDesc: 'New utilities will appear here as they are built.',
+    comingSoon: 'Coming soon',
+    openTool: 'Open tool',
+    projectsHeading: 'Projects',
+    badgeCV: 'Computer vision',
+    badgeML: 'Machine learning',
+    badgeWeb: 'Web',
+    badgeResearch: 'Research',
+    badgeTool: 'Tool',
+    project1Title: 'Project 1',
+    project1Desc: 'Short description of project 1 — what it does and why it matters.',
+    project2Title: 'Project 2',
+    project2Desc: 'Short description of project 2 — what it does and why it matters.',
+    project3Title: 'Project 3',
+    project3Desc: 'Short description of project 3 — what it does and why it matters.',
+    project4Title: 'Project 4',
+    project4Desc: 'Short description of project 4 — what it does and why it matters.',
+    project5Title: 'Project 5',
+    project5Desc: 'Short description of project 5 — what it does and why it matters.',
+    viewProject: 'View project',
+    contactHeading: 'Contact',
+    contactIntro: 'Reach me through any of the channels below.'
+  },
+  vi: {
+    pageTitle: 'Trần Tây — Hồ sơ',
+    navHome: 'Trang chủ',
+    navToggle: 'Mở hoặc đóng điều hướng',
+    navSections: 'Điều hướng mục',
+    navAbout: 'Giới thiệu',
+    navSkills: 'Kỹ năng',
+    navTools: 'Công cụ',
+    navProjects: 'Dự án',
+    navContact: 'Liên hệ',
+    heroAria: 'Giới thiệu',
+    heroLabel: 'Sinh viên AI & người xây dựng',
+    heroRole1: 'Trí tuệ nhân tạo',
+    heroRole2: 'Thị giác máy tính',
+    heroRole3: 'Kỹ sư phần mềm',
+    heroRole4: 'Quản trị hệ thống',
+    heroProjects: 'Xem dự án',
+    heroContact: 'Liên hệ',
+    aboutHeading: 'Giới thiệu',
+    aboutP1: 'Tôi là sinh viên AI, tập trung vào thị giác máy tính và học máy tổng quát. Tôi xây dựng mô hình, ứng dụng web và công cụ — và tôi thích đẩy xa những gì công nghệ hiện tại có thể làm.',
+    aboutP2Html: 'Hiện đang học tại <a href="https://lhu.edu.vn/" target="_blank" rel="noopener">Đại học Lạc Hồng</a>. Ba năm tự học Python và C++. Luôn học hỏi.',
+    skillsHeading: 'Kỹ năng',
+    skillsLanguages: 'Ngôn ngữ',
+    skillsLibraries: 'Thư viện',
+    skillsFrameworks: 'Framework & công cụ',
+    toolsHeading: 'Công cụ',
+    toolsIntro: 'Các tiện ích tương tác được xây dựng với hệ thống nova-design. Mỗi công cụ có trang riêng.',
+    live: 'Hoạt động',
+    styleTitle: 'Trình tạo giao diện',
+    styleDesc: 'Tùy biến màu sắc và kiểu chữ của nova-design, xem trước thay đổi trực tiếp, rồi tải bản sao của bạn dưới dạng ZIP.',
+    neuralTitle: 'Sân chơi mạng nơ-ron',
+    neuralDesc: 'Xây dựng một mạng nơ-ron nhỏ, chọn đặc trưng và cấu trúc, rồi xem ranh giới quyết định học theo thời gian thực.',
+    qrTitle: 'Công cụ QR',
+    qrDesc: 'Tạo mã QR có kiểu dáng hoặc đọc mã từ ảnh tải lên, kéo thả hay dán. Mọi thứ chạy trong trình duyệt của bạn.',
+    imageTitle: 'Trình chỉnh sửa ảnh',
+    imageDesc: 'Cắt, vẽ, xoay và xuất ảnh mà không cần tải lên.',
+    moreTitle: 'Thêm công cụ',
+    moreDesc: 'Các tiện ích mới sẽ xuất hiện ở đây khi được xây dựng.',
+    comingSoon: 'Sắp ra mắt',
+    openTool: 'Mở công cụ',
+    projectsHeading: 'Dự án',
+    badgeCV: 'Thị giác máy tính',
+    badgeML: 'Học máy',
+    badgeWeb: 'Web',
+    badgeResearch: 'Nghiên cứu',
+    badgeTool: 'Công cụ',
+    project1Title: 'Dự án 1',
+    project1Desc: 'Mô tả ngắn về dự án 1 — nó làm gì và vì sao quan trọng.',
+    project2Title: 'Dự án 2',
+    project2Desc: 'Mô tả ngắn về dự án 2 — nó làm gì và vì sao quan trọng.',
+    project3Title: 'Dự án 3',
+    project3Desc: 'Mô tả ngắn về dự án 3 — nó làm gì và vì sao quan trọng.',
+    project4Title: 'Dự án 4',
+    project4Desc: 'Mô tả ngắn về dự án 4 — nó làm gì và vì sao quan trọng.',
+    project5Title: 'Dự án 5',
+    project5Desc: 'Mô tả ngắn về dự án 5 — nó làm gì và vì sao quan trọng.',
+    viewProject: 'Xem dự án',
+    contactHeading: 'Liên hệ',
+    contactIntro: 'Liên hệ với tôi qua bất kỳ kênh nào dưới đây.'
+  }
+};
+
+const portfolioI18n = window.NovaI18n;
+if (portfolioI18n) {
+  portfolioI18n.init({ dictionaries: PORTFOLIO_I18N });
+}
+
 /* --------------------------------------------------------------------------
    SMOOTH SCROLL — anchor links
    -------------------------------------------------------------------------- */
@@ -88,19 +216,28 @@ if (sections.length && 'IntersectionObserver' in window) {
    Cycles through roles, typing and deleting each one.
    -------------------------------------------------------------------------- */
 const heroRoleEl = document.getElementById('heroRole');
-const roles = [
+const ROLE_KEYS = ['heroRole1', 'heroRole2', 'heroRole3', 'heroRole4'];
+const roleFallback = [
   'Artificial intelligence',
   'Computer vision',
   'Software engineer',
   'System admin'
 ];
 
+let roles = ROLE_KEYS.map((key, index) => (
+  portfolioI18n ? portfolioI18n.t(key) : roleFallback[index]
+));
 let roleIndex = 0;
+let roleRun = 0;
 
-function typeText(text, onDone) {
+function typeText(text, onDone, run) {
   let i = 0;
   heroRoleEl.textContent = '';
   const id = setInterval(() => {
+    if (run !== roleRun) {
+      clearInterval(id);
+      return;
+    }
     if (i < text.length) {
       heroRoleEl.textContent += text[i];
       i++;
@@ -111,9 +248,13 @@ function typeText(text, onDone) {
   }, 50);
 }
 
-function deleteText(text, onDone) {
+function deleteText(text, onDone, run) {
   let i = text.length;
   const id = setInterval(() => {
+    if (run !== roleRun) {
+      clearInterval(id);
+      return;
+    }
     if (i >= 0) {
       heroRoleEl.textContent = text.slice(0, i);
       i--;
@@ -124,21 +265,36 @@ function deleteText(text, onDone) {
   }, 40);
 }
 
-function cycleRole() {
+function cycleRole(run) {
+  if (run !== roleRun) return;
   const current = roles[roleIndex];
   typeText(current, () => {
+    if (run !== roleRun) return;
     setTimeout(() => {
+      if (run !== roleRun) return;
       deleteText(current, () => {
+        if (run !== roleRun) return;
         roleIndex = (roleIndex + 1) % roles.length;
-        setTimeout(cycleRole, 400);
-      });
+        setTimeout(() => cycleRole(run), 400);
+      }, run);
     }, 2000);
+  }, run);
+}
+
+function restartRoleCycle() {
+  roleRun += 1;
+  roleIndex = 0;
+  if (heroRoleEl) cycleRole(roleRun);
+}
+
+if (portfolioI18n) {
+  portfolioI18n.onChange(() => {
+    roles = ROLE_KEYS.map(key => portfolioI18n.t(key));
+    restartRoleCycle();
   });
 }
 
-if (heroRoleEl) {
-  cycleRole();
-}
+restartRoleCycle();
 
 /* --------------------------------------------------------------------------
    NOVA TOOLS PLUGIN API
