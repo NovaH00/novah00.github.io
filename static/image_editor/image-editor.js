@@ -1,6 +1,6 @@
 /* ==========================================================================
    Image editor — static/image_editor/image-editor.js
-   Local image import, crop, brush, eraser, transform, and PNG export.
+   Local image import, crop, brush, eraser, shapes, transform, and PNG export.
    ========================================================================== */
 
 (function () {
@@ -27,6 +27,15 @@
       crop: 'Crop',
       brush: 'Brush',
       erase: 'Erase',
+      shape: 'Shape',
+      shapeType: 'Shape type',
+      shapeRect: 'Rectangle',
+      shapeEllipse: 'Ellipse',
+      shapeLine: 'Line',
+      shapeArrow: 'Arrow',
+      shapeSize: 'Stroke width',
+      shapeSizeValue: '{n} px',
+      fillShape: 'Fill shape',
       toolOptions: 'Tool options',
       brushSize: 'Brush size',
       brushSizeValue: '{n} px',
@@ -65,6 +74,7 @@
       hintCrop: 'Drag the crop box. Use the handles to resize.',
       hintBrush: 'Draw on the image with the brush.',
       hintErase: 'Drag over drawings to erase them.',
+      hintShape: 'Drag on the image to draw a shape. Fill applies to rectangles and ellipses.',
       hintTransform: 'Rotate or flip the image.',
       zoomLabel: 'Zoom',
       exportAria: 'Export image',
@@ -101,6 +111,15 @@
       crop: 'Cắt',
       brush: 'Cọ',
       erase: 'Tẩy',
+      shape: 'Hình',
+      shapeType: 'Loại hình',
+      shapeRect: 'Chữ nhật',
+      shapeEllipse: 'Elip',
+      shapeLine: 'Đường thẳng',
+      shapeArrow: 'Mũi tên',
+      shapeSize: 'Độ dày nét',
+      shapeSizeValue: '{n} px',
+      fillShape: 'Tô màu hình',
       toolOptions: 'Tùy chọn công cụ',
       brushSize: 'Cỡ cọ',
       brushSizeValue: '{n} px',
@@ -139,6 +158,7 @@
       hintCrop: 'Kéo khung cắt. Dùng tay nắm để đổi kích thước.',
       hintBrush: 'Vẽ lên ảnh bằng cọ.',
       hintErase: 'Kéo qua nét vẽ để tẩy.',
+      hintShape: 'Kéo trên ảnh để vẽ hình. Tô màu áp dụng cho hình chữ nhật và elip.',
       hintTransform: 'Xoay hoặc lật ảnh.',
       zoomLabel: 'Thu phóng',
       exportAria: 'Xuất ảnh',
@@ -188,6 +208,13 @@
     brushSizeValue: $('[data-ie-brush-size-value]'),
     eraseSize: $('[data-ie-erase-size]'),
     eraseSizeValue: $('[data-ie-erase-size-value]'),
+    shapeType: $('[data-ie-shape-type]'),
+    shapeSize: $('[data-ie-shape-size]'),
+    shapeSizeValue: $('[data-ie-shape-size-value]'),
+    shapeColor: $('[data-ie-shape-color]'),
+    shapeColorValue: $('[data-ie-shape-color-value]'),
+    shapeSwatches: $('[data-ie-shape-swatches]'),
+    shapeFill: $('[data-ie-shape-fill]'),
     color: $('[data-ie-color]'),
     colorValue: $('[data-ie-color-value]'),
     swatches: $('[data-ie-swatches]'),
@@ -313,8 +340,10 @@
     return strokes.map(function (stroke) {
       return {
         mode: stroke.mode,
+        shape: stroke.shape,
         color: stroke.color,
         width: stroke.width,
+        fill: stroke.fill,
         points: stroke.points.map(function (point) {
           return { x: point.x, y: point.y };
         })
@@ -343,8 +372,80 @@
     return Math.min(max, Math.max(min, value));
   }
 
+  function drawShape(context, stroke) {
+    if (stroke.points.length < 2) return;
+
+    const start = stroke.points[0];
+    const end = stroke.points[1];
+    const width = Math.max(1, stroke.width);
+    const color = stroke.color;
+
+    context.save();
+    context.globalCompositeOperation = 'source-over';
+    context.strokeStyle = color;
+    context.fillStyle = color;
+    context.lineWidth = width;
+    context.lineCap = 'round';
+    context.lineJoin = 'round';
+
+    if (stroke.shape === 'line' || stroke.shape === 'arrow') {
+      context.beginPath();
+      context.moveTo(start.x, start.y);
+      context.lineTo(end.x, end.y);
+
+      if (stroke.shape === 'arrow') {
+        const angle = Math.atan2(end.y - start.y, end.x - start.x);
+        const head = Math.max(8, width * 3);
+        const wing = Math.PI / 7;
+        context.moveTo(end.x, end.y);
+        context.lineTo(
+          end.x - head * Math.cos(angle - wing),
+          end.y - head * Math.sin(angle - wing)
+        );
+        context.moveTo(end.x, end.y);
+        context.lineTo(
+          end.x - head * Math.cos(angle + wing),
+          end.y - head * Math.sin(angle + wing)
+        );
+      }
+
+      context.stroke();
+      context.restore();
+      return;
+    }
+
+    const left = Math.min(start.x, end.x);
+    const top = Math.min(start.y, end.y);
+    const shapeWidth = Math.abs(end.x - start.x);
+    const shapeHeight = Math.abs(end.y - start.y);
+    context.beginPath();
+
+    if (stroke.shape === 'ellipse') {
+      context.ellipse(
+        left + shapeWidth / 2,
+        top + shapeHeight / 2,
+        shapeWidth / 2,
+        shapeHeight / 2,
+        0,
+        0,
+        Math.PI * 2
+      );
+    } else {
+      context.rect(left, top, shapeWidth, shapeHeight);
+    }
+
+    if (stroke.fill) context.fill();
+    context.stroke();
+    context.restore();
+  }
+
   function drawStroke(context, stroke) {
     if (!stroke.points.length) return;
+    if (stroke.mode === 'shape') {
+      drawShape(context, stroke);
+      return;
+    }
+
     const first = stroke.points[0];
 
     context.save();
@@ -528,13 +629,31 @@
   function updateSizes() {
     refs.brushSizeValue.textContent = t('brushSizeValue', { n: refs.brushSize.value });
     refs.eraseSizeValue.textContent = t('eraserSizeValue', { n: refs.eraseSize.value });
+    refs.shapeSizeValue.textContent = t('shapeSizeValue', { n: refs.shapeSize.value });
+  }
+
+  function updateSwatchState(container, color) {
+    container.querySelectorAll('[data-ie-swatch]').forEach(function (button) {
+      button.classList.toggle(
+        'is-active',
+        button.getAttribute('data-ie-swatch').toLowerCase() === color.toLowerCase()
+      );
+    });
   }
 
   function updateColor() {
     refs.colorValue.textContent = refs.color.value;
-    refs.swatches.querySelectorAll('[data-ie-swatch]').forEach(function (button) {
-      button.classList.toggle('is-active', button.getAttribute('data-ie-swatch').toLowerCase() === refs.color.value.toLowerCase());
-    });
+    refs.shapeColorValue.textContent = refs.shapeColor.value;
+    updateSwatchState(refs.swatches, refs.color.value);
+    updateSwatchState(refs.shapeSwatches, refs.shapeColor.value);
+  }
+
+  function updateShapeFillOption() {
+    if (!refs.shapeFill) return;
+    const fillable = refs.shapeType.value === 'rect' || refs.shapeType.value === 'ellipse';
+    refs.shapeFill.disabled = !fillable;
+    const field = refs.shapeFill.closest('.ie-check-field');
+    if (field) field.classList.toggle('is-disabled', !fillable);
   }
 
   function updateCropOverlay() {
@@ -562,6 +681,7 @@
       crop: 'hintCrop',
       brush: 'hintBrush',
       erase: 'hintErase',
+      shape: 'hintShape',
       transform: 'hintTransform'
     };
 
@@ -609,13 +729,14 @@
 
     refs.drawView.classList.toggle(
       'is-drawing',
-      hasImage && (state.tool === 'brush' || state.tool === 'erase')
+      hasImage && (state.tool === 'brush' || state.tool === 'erase' || state.tool === 'shape')
     );
 
     updateCropActions();
     updateCropOverlay();
     updateSizes();
     updateColor();
+    updateShapeFillOption();
   }
 
   /* --------------------------------------------------------------------------
@@ -623,7 +744,7 @@
      -------------------------------------------------------------------------- */
 
   function setTool(tool) {
-    if (!['crop', 'brush', 'erase', 'transform'].includes(tool)) return;
+    if (!['crop', 'brush', 'erase', 'shape', 'transform'].includes(tool)) return;
     if (state.drawing) endStroke();
     if (state.cropDrag) endCropDrag();
     state.tool = tool;
@@ -642,6 +763,29 @@
     const point = pointFromClient(event.clientX, event.clientY);
     const rect = refs.baseView.getBoundingClientRect();
     const imagePerScreen = rect.width ? state.baseCanvas.width / rect.width : 1;
+
+    if (state.tool === 'shape') {
+      const shape = refs.shapeType.value;
+      const fill = (shape === 'rect' || shape === 'ellipse') && refs.shapeFill.checked;
+      const stroke = {
+        mode: 'shape',
+        shape: shape,
+        color: refs.shapeColor.value,
+        width: Math.max(1, Number(refs.shapeSize.value) * imagePerScreen),
+        fill: fill,
+        points: [point, { x: point.x, y: point.y }]
+      };
+
+      state.strokes.push(stroke);
+      state.activeStroke = stroke;
+      state.drawing = true;
+      state.activePointerId = event.pointerId;
+      refs.drawView.setPointerCapture(event.pointerId);
+      renderStrokes();
+      updateUI();
+      return;
+    }
+
     const sizeInput = state.tool === 'erase' ? refs.eraseSize : refs.brushSize;
     const width = Math.max(1, Number(sizeInput.value) * imagePerScreen);
     const stroke = {
@@ -666,6 +810,13 @@
     event.preventDefault();
 
     const point = pointFromClient(event.clientX, event.clientY);
+
+    if (state.activeStroke.mode === 'shape') {
+      state.activeStroke.points[1] = point;
+      renderStrokes();
+      return;
+    }
+
     const points = state.activeStroke.points;
     const previous = points[points.length - 1];
     const distance = Math.hypot(point.x - previous.x, point.y - previous.y);
@@ -677,6 +828,8 @@
 
   function endStroke(event) {
     if (!state.drawing) return;
+    const stroke = state.activeStroke;
+
     if (state.activePointerId !== null && refs.drawView.hasPointerCapture(state.activePointerId)) {
       try {
         refs.drawView.releasePointerCapture(state.activePointerId);
@@ -688,6 +841,24 @@
     state.drawing = false;
     state.activeStroke = null;
     state.activePointerId = null;
+
+    if (stroke && stroke.mode === 'shape') {
+      const start = stroke.points[0];
+      const end = stroke.points[1];
+      const dx = Math.abs(end.x - start.x);
+      const dy = Math.abs(end.y - start.y);
+      const tiny = stroke.shape === 'line' || stroke.shape === 'arrow'
+        ? Math.hypot(dx, dy) < 2
+        : dx < 2 && dy < 2;
+
+      if (tiny) {
+        state.strokes.pop();
+        renderStrokes();
+        updateUI();
+        return;
+      }
+    }
+
     commitHistory();
   }
 
@@ -809,8 +980,10 @@
     state.strokes = state.strokes.map(function (stroke) {
       return {
         mode: stroke.mode,
+        shape: stroke.shape,
         color: stroke.color,
         width: stroke.width,
+        fill: stroke.fill,
         points: stroke.points.map(function (point) {
           return { x: point.x - crop.x, y: point.y - crop.y };
         })
@@ -887,8 +1060,10 @@
     state.strokes = state.strokes.map(function (stroke) {
       return {
         mode: stroke.mode,
+        shape: stroke.shape,
         color: stroke.color,
         width: stroke.width,
+        fill: stroke.fill,
         points: stroke.points.map(mapPoint)
       };
     });
@@ -1165,7 +1340,7 @@
      Swatches
      -------------------------------------------------------------------------- */
 
-  function buildSwatches() {
+  function buildSwatches(container) {
     SWATCHES.forEach(function (color) {
       const button = document.createElement('button');
       button.type = 'button';
@@ -1174,7 +1349,7 @@
       button.setAttribute('data-ie-swatch', color);
       button.setAttribute('aria-label', color);
       button.setAttribute('title', color);
-      refs.swatches.appendChild(button);
+      container.appendChild(button);
     });
   }
 
@@ -1202,8 +1377,14 @@
 
   refs.brushSize.addEventListener('input', updateSizes);
   refs.eraseSize.addEventListener('input', updateSizes);
+  refs.shapeSize.addEventListener('input', updateSizes);
+  refs.shapeType.addEventListener('change', updateShapeFillOption);
 
   refs.color.addEventListener('input', function () {
+    updateColor();
+  });
+
+  refs.shapeColor.addEventListener('input', function () {
     updateColor();
   });
 
@@ -1211,6 +1392,13 @@
     const button = event.target.closest('[data-ie-swatch]');
     if (!button) return;
     refs.color.value = button.getAttribute('data-ie-swatch');
+    updateColor();
+  });
+
+  refs.shapeSwatches.addEventListener('click', function (event) {
+    const button = event.target.closest('[data-ie-swatch]');
+    if (!button) return;
+    refs.shapeColor.value = button.getAttribute('data-ie-swatch');
     updateColor();
   });
 
@@ -1306,6 +1494,25 @@
     }
   });
 
+  document.addEventListener('keydown', function (event) {
+    if (!state.hasImage || state.drawing) return;
+    if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
+    if (isEditableTarget(event.target)) return;
+    if (refs.dialog && refs.dialog.open) return;
+
+    const key = event.key.toLowerCase();
+    if (key === 'z' && !event.shiftKey) {
+      event.preventDefault();
+      undo();
+      return;
+    }
+
+    if (key === 'y' || (key === 'z' && event.shiftKey)) {
+      event.preventDefault();
+      redo();
+    }
+  });
+
   if (window.ResizeObserver) {
     new ResizeObserver(function () {
       if (state.hasImage) fitCanvas();
@@ -1331,6 +1538,7 @@
      Initial state
      -------------------------------------------------------------------------- */
 
-  buildSwatches();
+  buildSwatches(refs.swatches);
+  buildSwatches(refs.shapeSwatches);
   updateUI();
 })();

@@ -68,6 +68,13 @@
                   </svg>
                   <span data-i18n="erase">Erase</span>
                 </button>
+                <button class="ie-tool" type="button" data-ie-tool="shape" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <rect x="3" y="4" width="11" height="11" rx="1"/>
+                    <circle cx="16" cy="15" r="5"/>
+                  </svg>
+                  <span data-i18n="shape">Shape</span>
+                </button>
                 <button class="ie-tool" type="button" data-ie-tool="transform" aria-pressed="false">
                   <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
                     <path d="M4 9a8 8 0 0 1 13.6-3.6L20 8"/>
@@ -107,6 +114,37 @@
                   </div>
                   <input class="ie-range" id="ie-erase-size" type="range" min="4" max="96" step="1" value="32" data-ie-erase-size>
                 </div>
+              </div>
+
+              <div class="ie-options" data-ie-options="shape" hidden>
+                <div class="ie-field-pair">
+                  <div class="ie-field">
+                    <label for="ie-shape-type" data-i18n="shapeType">Shape type</label>
+                    <select class="select" id="ie-shape-type" data-ie-shape-type>
+                      <option value="rect" data-i18n="shapeRect">Rectangle</option>
+                      <option value="ellipse" data-i18n="shapeEllipse">Ellipse</option>
+                      <option value="line" data-i18n="shapeLine">Line</option>
+                      <option value="arrow" data-i18n="shapeArrow">Arrow</option>
+                    </select>
+                  </div>
+                  <div class="ie-field">
+                    <div class="ie-label-row">
+                      <label for="ie-shape-size" data-i18n="shapeSize">Stroke width</label>
+                      <span class="ie-value" data-ie-shape-size-value>6 px</span>
+                    </div>
+                    <input class="ie-range" id="ie-shape-size" type="range" min="1" max="32" step="1" value="6" data-ie-shape-size>
+                  </div>
+                </div>
+                <div class="ie-color-field">
+                  <label for="ie-shape-color" data-i18n="color">Color</label>
+                  <input id="ie-shape-color" type="color" value="#ffcc00" data-ie-shape-color>
+                  <output class="ie-hex" for="ie-shape-color" data-ie-shape-color-value>#ffcc00</output>
+                </div>
+                <div class="ie-swatches" data-ie-shape-swatches role="group" aria-label="Color presets" data-i18n-aria="colorPresets"></div>
+                <label class="ie-check-field" for="ie-shape-fill">
+                  <input id="ie-shape-fill" type="checkbox" data-ie-shape-fill>
+                  <span data-i18n="fillShape">Fill shape</span>
+                </label>
               </div>
 
               <div class="ie-options" data-ie-options="crop" hidden>
